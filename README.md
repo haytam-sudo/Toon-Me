@@ -6,30 +6,29 @@
 
 ## 📌 Overview
 
-**ToonTwin** takes a user-uploaded image, extracts key facial traits (such as hair color, baldness, nose size, and glasses), and runs a weighted matching algorithm against a custom JSON character database to return your animated look-alike.
+**ToonTwin** takes a user-uploaded image, extracts key facial traits (such as hair color, baldness, nose size, and accessories), and runs a weighted matching algorithm against a MongoDB character database to return your animated look-alike.
 
 ---
 
 ## 🛠 Tech Stack
 
 ### Frontend
-* **Framework:** React / Next.js
-* **Styling:** Tailwind CSS
-* **HTTP Client:** Axios
+* **HTML5 / CSS3 / Vanilla JavaScript** (No libraries or frameworks)
+* **Fetch API & FormData** for handling file uploads
 
 ### Backend
-* **Platform:** Jakarta EE (Java 17+)
-* **Server:** Apache Tomcat / Payara Server
-* **JSON Processing:** Jackson (`jackson-databind`)
-* **Feature Extraction Engine:** OpenCV / Vision API Integration
+* **Language:** Python 3.10+
+* **Framework:** FastAPI
+* **Database:** MongoDB (PyMongo)
+* **Computer Vision:** OpenCV & MediaPipe Face Mesh
 
 ---
 
 ## 🚀 Key Features
 
-* 📤 **Image Upload & Preview:** Drag-and-drop file upload with immediate client-side validation.
-* 🔍 **Facial Trait Detection:** Extracts physical characteristics (hair color, hair presence, nose scale, accessories).
-* 🎯 **Weighted Matching Engine:** Evaluates user traits against character profiles to compute similarity scores.
+* 📤 **Native Image Upload:** Drag-and-drop or select photo with client-side preview.
+* 🔍 **Facial Trait Detection:** Extracts physical characteristics (hair color, baldness, nose scale, accessories).
+* 🎯 **Weighted Matching Engine:** Evaluates user traits against character profiles stored in MongoDB.
 * 🃏 **Interactive Match Card:** Displays the matched cartoon character alongside a breakdown of detected features.
 
 ---
@@ -38,20 +37,14 @@
 
 ```text
 ToonTwin/
-├── frontend/                   # React Application
-│   ├── src/
-│   │   ├── components/        # Dropzone, MatchCard, TraitBadge
-│   │   ├── services/          # API integration (Axios)
-│   │   └── App.jsx
-│   └── package.json
+├── frontend/                   # Vanilla Web Files
+│   ├── index.html              # UI Layout & Form
+│   ├── style.css              # Custom Styling
+│   └── main.js                 # Fetch API & DOM Interactions
 │
-└── backend/                    # Jakarta EE Web Application
-    ├── src/
-    │   └── main/
-    │       ├── java/com/toontwin/
-    │       │   ├── controller/ # Servlet Endpoints (/api/v1/match)
-    │       │   ├── service/    # Feature Extraction & Matching Logic
-    │       │   └── model/      # Data Models (Character, Trait)
-    │       └── resources/
-    │           └── characters.json # Character Database
-    └── pom.xml
+└── backend/                    # Python Backend
+    ├── app.py                  # FastAPI Server & Routes
+    ├── extractor.py            # OpenCV / MediaPipe Logic
+    ├── db.py                   # MongoDB Connection & Queries
+    ├── seed.py                 # Initial DB Population Script
+    └── requirements.txt
